@@ -26,7 +26,7 @@ const dummyUrls = [
 ]
 
 function shortUrl(url) {
-  return `https://urlshortner-m0jc.onrender.com/${url.shortCode}`
+  return `http://localhost:3000/${url.shortCode}`
 }
 
 function CopyButton({ link }) {
@@ -69,7 +69,7 @@ function App() {
 
   async function fetchUrls() {
 
-    const response = await axios.get("https://urlshortner-1-fz70.onrender.com/api/url")
+    const response = await axios.get("http://localhost:5173/api/url")
 
     const responseData = response.data
 
@@ -81,7 +81,7 @@ function App() {
 
   async function createShortUrl() {
 
-    const response = await axios.post("https://urlshortner-1-fz70.onrender.com/api/url", {
+    const response = await axios.post("http://localhost:5173/api/url", {
       url: inputValue
     })
 
@@ -95,7 +95,7 @@ function App() {
   }
 
   async function deleteUrl(id) {
-    await axios.delete(`https://urlshortner-1-fz70.onrender.com/api/url/${id}`)
+    await axios.delete(`http://localhost:5173/api/url/${id}`)
 
     fetchUrls()
   }

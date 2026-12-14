@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [ react(), tailwindcss() ],
   server: {
     proxy: {
-      "/api": "https://urlshortner-m0jc.onrender.com/"
+      "/api": { target: "https://urlshortner-m0jc.onrender.com", changeOrigin: true }
     }
   }
 })

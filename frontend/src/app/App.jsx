@@ -47,7 +47,7 @@ function App() {
 
   async function fetchUrls() {
 
-    const response = await axios.get("/api/url")
+    const response = await axios.get("https://urlshortner-m0jc.onrender.com/api/url")
 
     const responseData = response.data
 
@@ -58,7 +58,7 @@ function App() {
 
   async function createShortUrl() {
 
-    const response = await axios.post("/api/url", {
+    const response = await axios.post("https://urlshortner-m0jc.onrender.com/api/url", {
       url: inputValue
     })
 
@@ -75,7 +75,7 @@ function App() {
   }
 
   async function deleteUrl(id) {
-    await axios.delete(`/api/url/${id}`)
+    await axios.delete(`https://urlshortner-m0jc.onrender.com/api/url/${id}`)
 
     fetchUrls()
   }

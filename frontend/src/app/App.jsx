@@ -1,6 +1,29 @@
 import './App.css'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import axios from "axios"
+
+
+
+const dummyUrls = [
+  {
+    _id: "1",
+    originalUrl: "https://www.amazon.in/s?k=dancing+cactus&i=toys&s=exact-aware-popularity-rank&ds=v1%3Ab%2BSw44ZvzhORklnWYW%2F09u9IzkAIAkk8r5Zql%2Fs3nso&_encoding=UTF8&_encoding=UTF8&content-id=amzn1.sym.b8899ac9-602c-49de-a4d4-9b889f6889d0&crid=3MRAAI2ZAPWM6&pd_rd_r=8b0cb029-bb54-4c28-81f6-f2b616a1e8f4&pd_rd_w=hBCOq&pd_rd_wg=wDI9d&pf_rd_p=b8899ac9-602c-49de-a4d4-9b889f6889d0&pf_rd_r=9FP1P0DKH9QT8JXZ5G0V&qid=1779019626&sprefix=dancing+cact%2Ctoys%2C280&ref=pd_hp_d_r_atf_unk",
+    shortCode: "IUSJDF",
+    clicks: 9
+  },
+  {
+    _id: "2",
+    originalUrl: "https://www.amazon.in/s?k=dancing+cactus&i=toys&s=exact-aware-popularity-rank&ds=v1%3Ab%2BSw44ZvzhORklnWYW%2F09u9IzkAIAkk8r5Zql%2Fs3nso&_encoding=UTF8&_encoding=UTF8&content-id=amzn1.sym.b8899ac9-602c-49de-a4d4-9b889f6889d0&crid=3MRAAI2ZAPWM6&pd_rd_r=8b0cb029-bb54-4c28-81f6-f2b616a1e8f4&pd_rd_w=hBCOq&pd_rd_wg=wDI9d&pf_rd_p=b8899ac9-602c-49de-a4d4-9b889f6889d0&pf_rd_r=9FP1P0DKH9QT8JXZ5G0V&qid=1779019626&sprefix=dancing+cact%2Ctoys%2C280&ref=pd_hp_d_r_atf_unk",
+    shortCode: "IUSJDF",
+    clicks: 5
+  },
+  {
+    _id: "3",
+    originalUrl: "https://www.amazon.in/s?k=dancing+cactus&i=toys&s=exact-aware-popularity-rank&ds=v1%3Ab%2BSw44ZvzhORklnWYW%2F09u9IzkAIAkk8r5Zql%2Fs3nso&_encoding=UTF8&_encoding=UTF8&content-id=amzn1.sym.b8899ac9-602c-49de-a4d4-9b889f6889d0&crid=3MRAAI2ZAPWM6&pd_rd_r=8b0cb029-bb54-4c28-81f6-f2b616a1e8f4&pd_rd_w=hBCOq&pd_rd_wg=wDI9d&pf_rd_p=b8899ac9-602c-49de-a4d4-9b889f6889d0&pf_rd_r=9FP1P0DKH9QT8JXZ5G0V&qid=1779019626&sprefix=dancing+cact%2Ctoys%2C280&ref=pd_hp_d_r_atf_unk",
+    shortCode: "IUSJDF",
+    clicks: 4
+  },
+]
 
 function shortUrl(url) {
   return `https://urlshortner-m0jc.onrender.com/${url.shortCode}`
@@ -39,37 +62,45 @@ function CopyButton({ link }) {
 
 function App() {
 
-  const [ urls, setUrls ] = useState([])
+  const [ urls, setUrls ] = useState(dummyUrls)
   const [ inputValue, setInputValue ] = useState("")
-  const [error, setError] = useState("")
+  const [ currentUrl, setCurrentUrl ] = useState(null)
+
 
   async function fetchUrls() {
-    try {
-      const { data } = await axios.get("/api/url")
-      if (!Array.isArray(data?.data?.urls)) throw new Error("Invalid response")
-      setUrls(data.data.urls)
-      setError("")
-    } catch {
-      setError("Could not load links. Check the connection and reload.")
-    }
+
+    const response = await axios.get("/api/url")
+
+    const responseData = response.data
+
+    setUrls(responseData.data.urls)
+
+    console.log(responseData)
+
   }
 
   async function createShortUrl() {
-    try {
-      await axios.post("/api/url", { url: inputValue })
-      await fetchUrls()
-    } catch {
-      setError("Could not shorten this URL. Check the address and try again.")
-}
+
+    const response = await axios.post("/api/url", {
+      url: inputValue
+    })
+
+    setInputValue("");
+
+
+    setCurrentUrl({
+      originalUrl: response.data.data.originalUrl,
+      shortCode: response.data.data.shortCode
+    })
+
+    fetchUrls()
+
   }
 
   async function deleteUrl(id) {
-    try {
-      await axios.delete(`/api/url/${encodeURIComponent(id)}`)
-      await fetchUrls()
-    } catch {
-      setError("Could not delete this link. Please try again.")
-    }
+    await axios.delete(`/api/url/${id}`)
+
+    fetchUrls()
   }
 
   useEffect(() => {
@@ -87,7 +118,6 @@ function App() {
           </span>
           <span className="text-2xl font-bold tracking-tight">Linklet</span>
         </header>
-        {error && <p role="alert" className="mb-4 rounded-xl bg-red-50 p-4 text-red-800">{error}</p>}
 
         <section className="relative isolate overflow-hidden rounded-3xl bg-[#1c1c1e] p-5 text-white sm:p-10">
           <div aria-hidden="true" className="absolute -right-8 -top-6 -z-10 hidden h-56 w-80 -rotate-[32deg] md:block">

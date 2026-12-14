@@ -40,7 +40,7 @@ function CopyButton({ link }) {
 
 function App() {
 
-  const [ urls, setUrls ] = useState(dummyUrls)
+  const [ urls, setUrls ] = useState([])
   const [ inputValue, setInputValue ] = useState("")
   const [ currentUrl, setCurrentUrl ] = useState(null)
 

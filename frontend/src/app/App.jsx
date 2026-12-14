@@ -26,7 +26,7 @@ const dummyUrls = [
 ]
 
 function shortUrl(url) {
-  return `http://localhost:3000/${url.shortCode}`
+  return `https://urlshortner-m0jc.onrender.com/${url.shortCode}`
 }
 
 function CopyButton({ link }) {
